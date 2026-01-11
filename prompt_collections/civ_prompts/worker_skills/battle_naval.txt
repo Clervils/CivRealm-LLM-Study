@@ -1,0 +1,6 @@
+## Naval Units
+When advice is "attack enemy fleet":
+- Find enemy fleet: Plan path to explore if needed, execute until fleet found
+- Attack: Plan coordinated attack path with other ships, execute
+- Do NOT move on land
+

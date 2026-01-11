@@ -1,0 +1,14 @@
+Goal: Trade technologies with another civilization
+
+Strategy:
+1. Find other civilizations
+2. Establish diplomacy
+3. Propose technology trade
+
+Advice Template:
+"Find other civilizations, establish diplomacy, propose technology trade."
+
+Avoid:
+- Attacking instead of diplomacy
+- Ignoring other civilizations
+

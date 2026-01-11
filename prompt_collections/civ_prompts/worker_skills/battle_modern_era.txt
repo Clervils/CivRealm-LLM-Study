@@ -1,0 +1,6 @@
+## Modern Units
+When advice is "attack enemy":
+- Find enemies: Plan path to enemies, execute
+- Attack: Plan coordinated attack path, execute
+- Coordinate with other modern units
+

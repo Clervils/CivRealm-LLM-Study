@@ -1,0 +1,6 @@
+## Military Units
+When advice is "defend city":
+- Position around city: Plan path to defensive positions around city, execute
+- Attack approaching enemies: When enemies approach, plan attack path, execute
+- Stay near city: Do NOT move far from city
+

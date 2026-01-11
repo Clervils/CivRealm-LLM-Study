@@ -1,0 +1,14 @@
+Goal: Defeat enemy modern naval fleet
+
+Strategy:
+1. Find enemy fleet
+2. Modern naval units coordinate
+3. Attack to eliminate
+
+Advice Template:
+"If enemy fleet visible, prioritize attacking. Modern naval units should coordinate attacks."
+
+Avoid:
+- Single ship attacking alone
+- Ignoring unit types
+

@@ -1,0 +1,6 @@
+## Diplomat/Explorer
+When advice is "trade technology":
+- Find other civilizations: Plan path to explore, execute until other civs found
+- Establish contact: Use diplomacy actions when available
+- Propose trade: Use trade actions when available
+

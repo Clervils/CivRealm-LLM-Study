@@ -1,0 +1,11 @@
+## Knights
+When advice is "attack enemy":
+- Find enemies: Plan path to enemies, execute
+- Attack: Plan attack path, execute
+- Coordinate with ranged units
+
+## Ranged Units
+When advice is "coordinate with knights":
+- Find enemies: Plan path to enemies, execute
+- Weaken: Use ranged attack to weaken enemies
+

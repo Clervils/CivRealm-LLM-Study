@@ -1,0 +1,26 @@
+Goal: Defeat enemy units (Industrial Era)
+
+**CRITICAL: YOU CAN SEE ENEMY UNIT LOCATIONS IN THE GLOBAL STATE!**
+
+Strategy:
+1. **FIRST: Check "ENEMY UNITS" section in global state** - Look for the section that says "**ENEMY UNITS (CRITICAL - provide their locations to our units!):**"
+2. **If enemies visible**: Extract enemy locations (X, Y coordinates) and provide explicit instructions to units
+3. **If no enemies visible**: Tell units to explore systematically to find enemies
+4. **When enemies found**: Ranged units weaken enemies first, then melee units attack
+
+Advice Template:
+"**Check ENEMY UNITS section in global state above.**
+- **If enemy units visible**: For each enemy, provide: 'Enemy [type] [id] is at (X, Y). [Our unit type] [our unit id], move to (X, Y) to attack it.' Use exact coordinates from ENEMY UNITS section.
+- **If no enemies visible**: 'Explore systematically to find enemies. Move in different directions to discover enemy locations. Once an enemy is found, move adjacent to it and use attack actions.'"
+
+**CRITICAL Rules:**
+- **YOU MUST check the "ENEMY UNITS" section** in the global state provided to you
+- **YOU MUST extract and provide exact coordinates (X, Y)** for each enemy unit
+- **DO NOT just say "attack enemy"** - always say "Enemy [type] [id] is at (X, Y), move to (X, Y) to attack"
+- **Coordinate unit types**: Ranged units weaken enemies first, then melee units attack
+- **Attack requires adjacency**: Units must move to a tile adjacent to enemy before attack actions become available
+
+Avoid:
+- Single unit attacking alone (coordinate multiple units)
+- Ignoring unit type advantages
+- **Vague directions** - always provide exact coordinates (X, Y)!

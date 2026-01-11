@@ -1,0 +1,39 @@
+## Military Units
+When advice is "attack enemy" or "defeat enemy units":
+
+**CRITICAL: Attack actions only appear when you are ADJACENT to an enemy unit!**
+
+**Workflow:**
+1. **Find enemies** (if not visible):
+   - Check coordination context for enemy locations from Advisor
+   - If no enemies in coordination context, explore systematically:
+     * Move in different directions (North, South, East, West, and diagonals)
+     * Use your vision to discover enemy units
+     * Report enemy locations when found
+
+2. **Move to enemy** (when enemy location known):
+   - Get enemy location from coordination context (e.g., "Enemy Warriors 201 at (15, 20)")
+   - Get your current location from "Current Situation"
+   - Calculate path: X_diff = enemy_X - your_X, Y_diff = enemy_Y - your_Y
+   - Plan move actions to reach a tile **adjacent** to enemy (not the same tile!)
+   - **Adjacent** means: your location and enemy location differ by at most 1 in both X and Y (includes diagonal)
+   - Execute moves until adjacent to enemy
+
+3. **Attack enemy** (when adjacent):
+   - **Check Available Actions**: When you are adjacent to an enemy, `attack_{dir8}` actions will appear
+   - **Direction (dir8)**: The direction from you to the enemy (0=NorthWest, 1=North, 2=NorthEast, 3=West, 4=East, 5=SouthWest, 6=South, 7=SouthEast)
+   - **Example**: If enemy is North of you, use `attack_1` (North direction)
+   - **If multiple attack actions available**: Choose the one pointing toward the enemy
+   - Use the attack action to engage the enemy
+
+**Key Points:**
+- **Attack requires adjacency**: You MUST be on a tile adjacent to enemy before attack actions become available
+- **Calculate position carefully**: Verify that your movement actually moves you closer to enemy location
+- **Coordinate with other units**: If multiple enemies, assign different units to different enemies
+- **If no attack actions available**: You are not adjacent to enemy - move closer first
+
+**Example:**
+- Enemy at (15, 20), you at (13, 20)
+- X_diff = 2, Y_diff = 0 → Need 2 moves East
+- Move East twice → You at (15, 20) → Wait, that's the same tile! Need to be adjacent
+- Actually: Move East once → You at (14, 20) → Now adjacent to (15, 20) → `attack_4` (East) becomes available

@@ -1,0 +1,14 @@
+Goal: Attack and capture enemy city
+
+Strategy:
+1. Find enemy city
+2. Surround city with multiple units
+3. Attack to capture
+
+Advice Template:
+"If enemy city visible, prioritize attacking. Surround city with multiple units, then attack to capture."
+
+Avoid:
+- Single unit attacking city
+- Ignoring city defense
+

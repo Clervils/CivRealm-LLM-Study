@@ -1,0 +1,12 @@
+## City
+When advice is "build wonder":
+- Choose lowest cost Wonder from available actions
+- Continue producing Wonder (do NOT switch)
+- If production stalled, same as infrastructure
+
+## Workers
+When advice is "improve tiles":
+- Plan path to city-adjacent tiles
+- Improve tiles (irrigate/mine/road) near city
+- Execute until tiles improved
+

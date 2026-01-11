@@ -1,0 +1,224 @@
+# FreeCiv Game Rules
+
+## 1. Victory Conditions
+- **Domination**: Conquer all other civilizations
+- **Space Race**: Build and launch a spaceship
+- **Score**: Highest score when time runs out
+
+## 2. Resources
+
+| Resource | Purpose | Source |
+|----------|---------|--------|
+| Food | City population growth | Worked tiles (Grassland, irrigated land) |
+| Shields | Build units/buildings | Worked tiles (Hills with mine, Forest) |
+| Trade | Converts to Gold/Science | Worked tiles with roads, rivers |
+| Gold | Unit/building maintenance, rush-buy | Trade conversion |
+| Science | Research technologies | Trade conversion |
+
+**Key Understanding:**
+- **Shields** = Production points needed to build units/buildings/wonders
+- Each turn, city generates shields based on worked tiles
+- Shields accumulate until the item is complete
+
+## 3. Cities
+
+### Production System (CRITICAL!)
+
+**How City Production Works:**
+1. City generates shields each turn (based on worked tiles)
+2. Shields accumulate toward the current production item
+3. When shields reach the item's cost → Item is complete!
+
+**City Output Formula:**
+- **City output = City center tile + All tiles worked by citizens**
+- **City size (population) = Number of citizens available to work tiles**
+- Size 1 = Only city center worked
+- Size 2 = City center + 1 tile worked
+- Size 3 = City center + 2 tiles worked
+- etc.
+
+**Why Production Might Be 0/turn:**
+- If city size is 1, it only works the city center tile
+- If city center is on Desert (0 shields), total output = 0 shields/turn
+- **Solution**: Use `city_work` to assign citizens to work tiles with shields (Hills, Mountains, Forest)
+- **Or**: Wait for city growth (more citizens = can work more tiles)
+
+
+**CRITICAL: Switching production loses ALL accumulated shields!**
+- Exception: If progress is 0/X, switching loses nothing
+- For long-term tasks: Continue same production unless stalled with 0 progress
+
+### City Actions
+
+| Action | Effect | Example |
+|--------|--------|---------|
+| produce_XXX | Set production to unit/building/wonder | "produce Barracks", "produce Pyramids", "produce Settlers" |
+| city_work_X_Y | Assign free citizen to work tile at (X,Y) - increases output | "city_work_3_4" (work tile at coordinates 3,4) |
+| city_unwork_X_Y | Remove citizen from tile - becomes specialist | "city_unwork_3_4" |
+| city_buy_production | Spend gold to instantly complete current production | Rush-buy with gold |
+| city_change_specialist | Change specialist type (Entertainer/Scientist/Taxman) | Change specialist role |
+
+**Important Notes:**
+- `city_work` requires a free citizen (specialist). If all citizens are working tiles, no `city_work` available.
+- Production actions use format: "produce [Item Name]" (e.g., "produce Barracks", "produce Pyramids")
+
+### Growth
+- Food surplus > 0 → Food accumulates → City grows when full
+- More citizens → Can work more tiles → More output
+- Larger cities produce more resources!
+
+**City Size & Production:**
+- Size 1→1 tile, Size 2→2 tiles, Size 3→3 tiles (auto-assigned)
+- Increase production: `city_work` (if free citizens), city growth, Workers improve tiles (city must work them)
+- If 0/turn: Check size 1 + 0 shields center → Use `city_work` OR grow OR Settlers→join_city
+- If `city_work` unavailable (size 1, all working): Settlers→join_city to increase size
+
+## 4. Units
+
+### Settlers
+- **build_city**: Found new city (unit is consumed)
+- **join_city**: Add population to existing city (unit is consumed) - **Increases city size by 1**
+- **Purpose**: Expand your civilization
+
+**Settlers join_city**: Increases city size by 1 → works one more tile automatically → may increase shields/turn
+
+### Workers & Engineers
+- **mine**: +Shields on Hills/Mountains (takes multiple turns)
+- **irrigation**: +Food on Grassland/Plains (takes multiple turns)  
+- **build_road**: +Trade, faster movement
+- **keep_activity**: Continue current activity
+- **Important**: Improved tiles only help if city works them via `city_work`!
+
+**Worker/Engineer Strategy:**
+- Improve tiles near cities (especially Hills/Mountains for shields)
+- Cities must use `city_work` to benefit from improved tiles
+- **For "Build Wonder" tasks**: If city production is stalled, Workers should improve tiles near the city
+
+**CRITICAL**: Only **Workers** and **Engineers** can improve tiles!
+- ❌ **Military units** (Partisan, Warriors, AEGIS Cruiser, etc.) **CANNOT** improve tiles
+- ❌ **Settlers** **CANNOT** improve tiles
+- ✅ **Only Workers and Engineers** can use mine/irrigation/build_road
+
+### Military Units
+- **goto_DIRECTION**: Move (North, South, East, West, NE, NW, SE, SW)
+- **attack_DIRECTION**: Attack enemy unit/city
+- **fortify**: Increase defense
+- **pillage**: Destroy enemy tile improvements
+
+**Military Unit Types:**
+- Warriors, Phalanx, Legion, Partisan, Riflemen, Marines, Armor, etc.
+- AEGIS Cruiser, Battleship, Destroyer (naval units)
+- Fighter, Bomber, Helicopter (air units)
+
+**CRITICAL**: Military units **CANNOT** improve tiles!
+- ❌ They **CANNOT** use mine, irrigation, or build_road
+- ✅ They can only move, attack, fortify, or pillage
+- **For "Build Wonder" tasks**: Military units cannot help with production. They can explore or defend, but won't help the city produce faster.
+
+**Combat:**
+- Catapults/Bombers weaken first, then strong units attack
+- Multiple units coordinate for better success
+- Fortify when defending
+- Prioritize attack if enemies nearby, explore if none visible
+
+### Transport Units (Ships)
+
+**Transport Ships:**
+- **Trireme, Caravel, Transport, etc.**: Can carry land units across water
+- **Action Format**: Check the Available Actions list for exact format (may be `embark 0 113` with spaces or `embark_0_113` with underscores)
+  - Format depends on how the game presents it - **ALWAYS use the EXACT format from Available Actions list**
+  - Example: If list shows `embark 0 113`, use that. If list shows `embark_0_113`, use that.
+  - Direction: 0=North, 1=NorthEast, 2=East, 3=SouthEast, 4=South, 5=SouthWest, 6=West, 7=NorthWest
+
+## Coordinate System and Movement (CRITICAL for Path Planning!)
+
+**Coordinate System:**
+- Locations are represented as (X, Y) coordinates
+- **X-axis**: East increases X, West decreases X
+- **Y-axis**: South increases Y, North decreases Y
+
+**Movement Direction and Coordinate Changes:**
+- **move North**: (X, Y) → (X, Y-1) - Y decreases (move up on map)
+- **move South**: (X, Y) → (X, Y+1) - Y increases (move down on map)
+- **move East**: (X, Y) → (X+1, Y) - X increases (move right on map)
+- **move West**: (X, Y) → (X-1, Y) - X decreases (move left on map)
+- **move NorthEast**: (X, Y) → (X+1, Y-1) - X increases, Y decreases
+- **move SouthEast**: (X, Y) → (X+1, Y+1) - X increases, Y increases
+- **move NorthWest**: (X, Y) → (X-1, Y-1) - X decreases, Y decreases
+- **move SouthWest**: (X, Y) → (X-1, Y+1) - X decreases, Y increases
+
+**Path Planning Example:**
+- Your location: (8, 5)
+- Target location: (10, 5)
+- **Calculation**: Target X (10) > Your X (8) → Need to move East
+- **Distance**: 10 - 8 = 2 steps East
+- **Path**: `[Step 1: move East] → [Step 2: move East]`
+
+**Another Example:**
+- Your location: (8, 5)
+- Target location: (10, 7)
+- **Calculation**: 
+  - X difference: 10 - 8 = 2 steps East
+  - Y difference: 7 - 5 = 2 steps South
+- **Path options**:
+  - Option 1: `[Step 1: move East] → [Step 2: move East] → [Step 3: move South] → [Step 4: move South]`
+  - Option 2: `[Step 1: move SouthEast] → [Step 2: move SouthEast]` (diagonal, 2 steps)
+  - Option 3: `[Step 1: move South] → [Step 2: move South] → [Step 3: move East] → [Step 4: move East]`
+
+**Path Planning:**
+1. Get your location from "Current Situation", target from coordination context
+2. Calculate: X_diff = target_X - your_X, Y_diff = target_Y - your_Y
+3. Plan moves: X_diff>0→East, X_diff<0→West, Y_diff>0→South, Y_diff<0→North (can use diagonal)
+4. Continue until adjacent (1 tile away)
+
+**Transport Causal Chain:**
+- `embark` → unit becomes "transported" → location = ship location → only `disembark` available → ship controls movement
+- If transported: Only `disembark` available, must disembark before moving
+- To transport: Unit adjacent to ship → `embark` → ship moves → `disembark` at destination
+
+## 5. Terrain Output
+
+| Terrain | Food | Shields | With Irrigation | With Mine |
+|---------|------|---------|-----------------|-----------|
+| Grassland | 2 | 0 | +1 Food | - |
+| Plains | 1 | 1 | +1 Food | - |
+| Hills | 1 | 0 | - | +3 Shields |
+| Forest | 1 | 2 | (becomes Grassland) | - |
+| Mountains | 0 | 1 | - | +2 Shields |
+| Desert | 0 | 1 | +1 Food (needs river) | +1 Shield |
+| Ocean | 1 | 0 | - | - |
+
+**Key Understanding:**
+- Different terrains produce different resources
+- Workers can improve terrains (mine, irrigation, road)
+- Cities work tiles to get their output
+
+## 6. Buildings & Wonders
+
+### Buildings
+- Cost: 30-80 shields, local effects, can build multiple
+- Common: Barracks (30), Granary (40), Temple (30), Library/Marketplace/Aqueduct/City Walls (60-80)
+
+### Wonders
+- Look for "produce [Wonder Name]" in Available Actions
+- Cost: 100-400 shields, only one worldwide, global effects
+- Common: Colossus (100), Pyramids/Hanging_Gardens/Lighthouse (200), Eiffel_Tower/Great_Library (300), SETI/Apollo (400)
+- NOT units (Settlers, Engineers) or buildings (Barracks, Granary)
+
+### Production Rules:
+- Shields accumulate each turn until cost met
+- Switching loses ALL accumulated shields (most important rule!)
+- Long-term tasks: Continue same production until complete
+- **EXCEPTION**: If production is stalled (0 shields/turn) AND progress is 0/X, you can switch without losing anything!
+
+
+## 7. Key Strategic Principles
+
+**Causal Reasoning:**
+- To complete buildings → need shields/turn → need citizens working productive tiles
+- To grow city → need food surplus → need citizens working food-rich tiles  
+- To work more tiles → need more citizens → need city growth
+- If production stalled (0/turn) and `city_work` unavailable → produce Settlers → join_city → size increases → production increases
+- To eliminate threats/increase score → attack enemy units/cities when they are visible and within range
+- To reach distant locations → use transport ships (embark → ship moves → disembark)
+

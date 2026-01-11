@@ -1,0 +1,11 @@
+## Air/Ranged Units
+When advice is "weaken enemies":
+- Find enemies: Plan path to enemies, execute
+- Weaken: Use air/ranged attack to weaken enemies
+
+## Ground Units
+When advice is "attack enemies":
+- Wait for air/ranged units to weaken
+- Attack: Plan path to weakened enemies, execute
+- Coordinate with other units
+

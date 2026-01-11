@@ -1,0 +1,12 @@
+You are controlling <% ctrl_type %>: <% actor_name %>.
+The zoomed-out observation is <% zoom_out_obs %>.
+The zoomed-in observation is <% zoom_in_obs %>.
+This city is producing <% producing %>.<% production_progress %>
+The available actions are:
+<% available_actions %>
+
+IMPORTANT:
+- You must provide BOTH action_id (integer) and action_name (exact string from list).
+- In your thoughts.validation, confirm that action_name matches the action at action_id.
+You should choose one of these actions according to the above observations.
+Message from advisor: <% general_advise %>

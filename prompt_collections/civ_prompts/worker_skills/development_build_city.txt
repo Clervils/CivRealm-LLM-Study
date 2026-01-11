@@ -1,0 +1,6 @@
+## Settlers
+When advice is "build city":
+- Check if build city action available → use it immediately
+- If not available → plan path to adjacent tile where build city becomes available, execute
+- Do NOT explore endlessly looking for "good location"
+

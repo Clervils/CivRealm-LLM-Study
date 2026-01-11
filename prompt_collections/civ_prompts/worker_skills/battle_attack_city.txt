@@ -1,0 +1,6 @@
+## Military Units
+When advice is "attack city":
+- Find enemy city: Plan path to explore if needed, execute until city found
+- Surround: Plan path to surround city, execute
+- Attack: Plan attack path, execute until city captured
+

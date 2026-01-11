@@ -1,0 +1,15 @@
+Goal: Build Wonder
+
+Strategy:
+1. City chooses lowest cost Wonder from available actions
+2. Continue producing Wonder (do NOT switch)
+3. If production stalled: same as infrastructure
+
+Advice Template:
+"City should choose a Wonder from available actions (prefer lowest cost) and continue until complete. Do NOT switch production. If production stalled, produce Settlers to increase city size."
+
+Avoid:
+- Producing units/buildings instead of Wonder
+- Switching production (loses progress)
+- Not choosing Wonder (choosing Engineers/Settlers instead)
+

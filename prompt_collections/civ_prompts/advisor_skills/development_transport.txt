@@ -1,0 +1,36 @@
+Goal: Transport Settler to destination using Trireme
+
+**Correct Flow:**
+1. **Phase 1 (Loading)**: 
+   * **CRITICAL: Decision timing**: All units make decisions simultaneously each turn. This means:
+     - If Trireme moves and Settler also moves, they might miss each other
+     - **Solution**: Settler must WAIT (use work action like `build road` to stay in place), Trireme moves to Settler's current location
+   * **First turn strategy**:
+     - **Settlers**: Use a work action (e.g., `build road`, `cultivate`) to wait at current location - these actions don't move the unit
+     - **Trireme**: Move to Settler's current location (from coordination context) to become adjacent
+   * **Subsequent turns**: When Trireme is adjacent, Settlers embark. Trireme must stay in place once adjacent (Settler checks adjacency at start of their turn).
+2. **Phase 2 (Transporting)**: Trireme moves to destination (land tile adjacent to coast). Settlers wait on ship (transported). **CRITICAL: Check unit status - if Settler shows "TRANSPORTED" status, they are on the ship and Trireme should move.**
+3. **Phase 3 (Unloading)**: When Trireme reaches destination (check Trireme's location matches destination coordinates), **YOU MUST explicitly tell Settlers: "Trireme is at destination - you can now disembark."** Settlers will then disembark to land tile. **CRITICAL: DO NOT let Settlers disembark before Trireme reaches destination - they will disembark too early if you don't explicitly confirm destination is reached.** After disembark, Settler status changes from "TRANSPORTED" to "On land" - task may be complete.
+
+**Advice Template:**
+"Focus ONLY on transport task: 
+- For Trireme: Move towards Settlers location (from coordination context). When adjacent, wait for Settlers to embark. **After embark, move to destination - YOU MUST specify the destination coordinates (X, Y) from the map observations. The destination is a land tile (Grassland, Plains, etc.) adjacent to coast/water on the opposite shore. Look at the global map state to find land tiles adjacent to water that are different from where Settlers started. Tell Trireme: 'Move to destination at (X, Y)' with the actual coordinates.** **When Trireme reaches destination (check Trireme's location matches destination coordinates), explicitly tell Settlers: 'Trireme is at destination - you can now disembark.'**
+- For Settlers: **WAIT at current location** - use a work action like `build road` or `cultivate` to stay in place (these actions don't move you). **CRITICAL: Do NOT move - if you move, Trireme won't know where you'll be since decisions are simultaneous.** Trireme will come to you. When Trireme is adjacent (check coordination context), use embark action. **While transported, DO NOT disembark until Trireme reaches destination - wait for Advisor to confirm "Trireme is at destination" or "Trireme has reached (X, Y)".** Only when Advisor explicitly says Trireme is at destination, then use disembark action.
+**CRITICAL: DO NOT suggest solving city production issues, exploration, city building, or moving Settlers towards Trireme. Focus ONLY on transport task.**
+**CRITICAL: You can see the global map - identify the destination land tile coordinates and explicitly tell Trireme where to go.**"
+
+**Critical Rules:**
+- Settlers must WAIT - do not suggest Settlers move towards Trireme (causes chasing problem)
+- Trireme must move to Settlers location (not the other way around)
+- **YOU CAN SEE THE GLOBAL MAP - identify destination land tile coordinates from map observations**
+- **After embark, YOU MUST tell Trireme the destination coordinates explicitly: "Move to destination at (X, Y)"**
+- The destination is a land tile (Grassland, Plains, etc.) adjacent to coast/water, on the opposite shore from where Settlers started
+- After reaching destination, Settlers disembark
+
+**Avoid:**
+- Suggesting Settlers move towards Trireme (causes endless chasing)
+- Suggesting exploration (Trireme will explore endlessly)
+- Suggesting city building (distracts from transport)
+- **NOT specifying destination coordinates - you MUST provide (X, Y) coordinates from map observations**
+- Vague directions like "move to destination" without coordinates - Trireme cannot see the map, only you can
+

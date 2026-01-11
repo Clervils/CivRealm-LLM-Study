@@ -1,0 +1,1 @@
+CRITICAL: You must output ONLY valid JSON. Do NOT use markdown code blocks (```json or ```). Output the JSON directly without any markdown formatting. The JSON should start with { and end with }.

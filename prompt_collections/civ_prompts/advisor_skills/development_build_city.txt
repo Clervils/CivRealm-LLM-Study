@@ -1,0 +1,13 @@
+Goal: Build city
+
+Strategy:
+1. If build city action available → use it immediately
+2. If not available → move to adjacent tile where build city becomes available
+
+Advice Template:
+"If you can build city now, prioritize building it immediately. Do NOT suggest exploring to find a location - this causes endless exploration."
+
+Avoid:
+- Suggesting exploration/finding location (causes endless exploration)
+- Suggesting evaluation of locations (delays building)
+

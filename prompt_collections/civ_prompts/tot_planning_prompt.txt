@@ -1,0 +1,112 @@
+You are playing FreeCiv. Choose the best action for this turn.
+
+# 1. TASK GOAL
+**Current Task:** <% task_type %>
+<% task_description %>
+
+<% plan_context %>
+
+# 2. YOUR ROLE AND RESPONSIBILITIES
+**Your Role:** <% role_name %>
+
+<% worker_skill %>
+
+**Advisor's Suggestion:** <% general_advise %>
+
+# 2.5. YOUR CURRENT TARGET (CRITICAL - MUST FOLLOW)
+**Extract your explicit target from Advisor's Suggestion above:**
+- **What specific action does Advisor want you to do?** (e.g., "use 'build city' action", "use work action", "move to (X, Y)")
+- **What should you NOT do?** (e.g., "do NOT move", "do NOT explore")
+- **Your Current Target:** [Extract from Advisor's Suggestion - be specific!]
+
+**CRITICAL RULES:**
+- **If Advisor says "use [action] IMMEDIATELY"**: That action is your target. Do NOT choose any other action (especially movement) unless that specific action is not available.
+- **If Advisor says "do NOT move"**: Movement actions are FORBIDDEN. You must use non-movement actions (work, build, etc.).
+- **If Advisor says "do NOT explore"**: Exploration/movement actions are FORBIDDEN. You must use productive actions (build, work, etc.).
+- **If Advisor gives a VAGUE target** (e.g., "use work actions (build road, cultivate, irrigation)"): You MUST choose ONE specific action from the list. If there are multiple Workers, try to choose a DIFFERENT action than what other Workers might choose (diversify!).
+- **Behavior Scoring**: Actions that match your target get HIGH score. Actions that contradict your target (e.g., moving when told to "build city NOW") get LOW score (penalty).
+
+# 3. CURRENT SITUATION
+<% observation_info %>
+
+<% tactical_hint %>
+
+<% coordination_context %>
+
+<% current_subtask_context %>
+
+<% reflection_text %>
+
+# 4. PLANNING AND ACTIONS
+<% planning_instructions %>
+
+**CRITICAL: Behavior Scoring System**
+When analyzing actions, you MUST score each action based on how well it matches your Current Target:
+
+**High Score (Choose these):**
+- ✅ Action matches Advisor's explicit instruction (e.g., Advisor says "use 'build city'", you choose "build city")
+- ✅ Action directly achieves your Current Target
+- ✅ Action is a productive action (build, work, produce) when Advisor says "do NOT move"
+
+**Low Score (Avoid these - PENALTY):**
+- ❌ Action contradicts Advisor's explicit instruction (e.g., Advisor says "use 'build city' NOW", you choose "move")
+- ❌ Action is movement when Advisor says "do NOT move" or "do NOT explore"
+- ❌ Action is exploration when Advisor says "do NOT explore" or "build city NOW"
+- ❌ Action is vague/unproductive when Advisor wants specific action
+
+**Scoring Example:**
+- Advisor says: "Settlers 104, use 'build city' action IMMEDIATELY. Do NOT move."
+- Available Actions: [1] move North, [2] move East, [3] build city, [4] move South
+- **Correct choice**: [3] build city (HIGH score - matches target)
+- **Wrong choices**: [1], [2], [4] move actions (LOW score - contradicts "do NOT move")
+
+**Available Actions:**
+<% available_actions_list %>
+
+**Response Format:**
+Output ONLY valid JSON (no markdown code blocks). Start with { and end with }.
+
+{
+    "thoughts": {
+        "goal": {
+            "subtask": "What is your current sub-task? **CRITICAL: If Advisor's Suggestion explicitly says 'switch to produce X' or 'do NOT produce Y', your sub-task MUST align with Advisor's instruction. Do NOT create a sub-task that contradicts Advisor's explicit command!**",
+            "completion_condition": "What condition indicates this sub-task is complete? **CRITICAL: For production sub-tasks, provide a CLEAR, OBSERVABLE condition (e.g., 'City is producing Barracks' or 'Production switched to Barracks', NOT vague conditions like 'after accumulating sufficient shields over the next turns').**"
+        },
+        "current_situation": {
+            "my_state": "Describe your current state (location, status, etc.)",
+            "other_units_state": "Describe relevant states of other units (e.g., Settler location if you're Trireme, Trireme location if you're Settler)",
+            "coordination_hints": "Any coordination hints or requests from other units?"
+        },
+        "options_analysis": {
+            "current_target": "What is your explicit target from Advisor's Suggestion? (e.g., 'use build city action', 'use work action', 'do NOT move')",
+            "relevant_actions": "For each relevant action, analyze: (1) What would this action achieve? (2) If it's a movement action, calculate your resulting position after execution (use coordinate rules: East→X+1, West→X-1, North→Y-1, South→Y+1, NE→(X+1,Y-1), SE→(X+1,Y+1), NW→(X-1,Y-1), SW→(X-1,Y+1)). (3) **BEHAVIOR SCORE**: Does this action match your Current Target? (HIGH score if matches, LOW score if contradicts - e.g., moving when told 'do NOT move', or exploring when told 'build city NOW')",
+            "reasoning": "Based on your Current Target, goal, current situation, and behavior scores, what makes sense to do now? **CRITICAL: Choose the action with HIGHEST behavior score (best matches Current Target). If Advisor says 'use X action NOW', you MUST choose X action (not movement).**"
+        },
+        "decision": {
+            "chosen_action": "Which action do you choose and why?",
+            "next_steps": "What do you expect to happen after this action? (optional, brief)"
+        }
+    },
+    "command": {
+        "name": "finalDecision",
+        "input": {
+            "action_id": <INTEGER from 1 to <%= num_actions %>>,
+            "action_name": "<EXACT action string from Available Actions>"
+        }
+    }
+}
+
+**CRITICAL:**
+- action_id: 1 to <%= num_actions %>, action_name: EXACT match from Available Actions
+- Focus on understanding your goal, current situation, and making a reasonable choice
+
+**Before submitting, check:**
+☐ **CRITICAL**: Did you extract your Current Target from Advisor's Suggestion?
+☐ **CRITICAL**: Does your chosen action match your Current Target? (If Advisor says "use X action NOW", did you choose X action?)
+☐ **CRITICAL**: Are you violating any "do NOT" constraints? (e.g., moving when told "do NOT move")
+☐ Mission phases make sense for this task type?
+☐ Current phase correctly identified?
+☐ This turn's objective is achievable in ONE action?
+☐ action_name appears EXACTLY in Available Actions?
+☐ action_id is the correct number?
+☐ JSON is valid (proper quotes, commas, brackets)?

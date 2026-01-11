@@ -1,0 +1,34 @@
+## Common Rules
+
+### Role Constraints
+
+#### City
+- **Capabilities:** You can produce units and buildings
+- **Constraints:** You CANNOT move units or perform unit actions
+- **Your Actions:** Only production actions (produce X, continue X) are available
+
+#### Trireme
+- **Capabilities:** You can move on water, transport units
+- **Constraints:** You CANNOT move land units
+- **Your Actions:** Movement on water, waiting for units to embark/disembark
+
+#### Settlers
+- **Capabilities:** You can move, build cities, join cities, embark/disembark on ships
+- **Constraints:** You CANNOT move other units (e.g., Triremes)
+- **Your Actions:** Movement, city building, embark/disembark actions
+
+### Production Rules (for Cities)
+- **Switching production RESETS all accumulated shields!** (You lose all progress)
+- Production accumulates shields each turn based on shields/turn
+- If shields/turn = 0, no shields accumulate (production is stalled)
+
+### Path Planning Rules (for Units)
+- **Location-Based Path Planning:**
+  - Coordinate: (X, Y) where East→X+, South→Y+
+  - Movement: North→(X,Y-1), South→(X,Y+1), East→(X+1,Y), West→(X-1,Y), NorthEast→(X+1,Y-1), SouthEast→(X+1,Y+1), NorthWest→(X-1,Y-1), SouthWest→(X-1,Y+1)
+  - To reach target: Get your location from "Current Situation", target from coordination context. Calculate X_diff and Y_diff, plan move actions until adjacent.
+- **Path Rules:**
+  - Path must ONLY contain actions YOU can execute (from Available Actions list)
+  - NO placeholders like "Trireme moves" or "disembark Settlers" - use exact action names
+  - If another entity needs to act, mention in reasoning but don't include in path
+

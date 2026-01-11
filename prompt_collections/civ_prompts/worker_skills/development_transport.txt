@@ -1,0 +1,98 @@
+## Trireme
+
+In this minitask, you need to transport a Settler unit to the destination (the opposite shore/land). **Important: There are typically two Settlers and two Triremes - each Settler should board one Trireme.**
+
+**Your workflow:**
+1. **Move near a Settler** (adjacent, including diagonal)
+   * Find a Settler from coordination context
+   * Move to a position adjacent to that Settler
+   * **Adjacent** means: your location and Settler's location differ by at most 1 in both X and Y (includes diagonal: e.g., you at (4, 11), Settler at (5, 12) is adjacent)
+
+2. **Wait for Settler to embark** (they will use `embark` action when you're adjacent)
+   * **CRITICAL: Decision timing**: Trireme and Settler make decisions simultaneously each turn. You must predict where Settler will be, or move to where Settler currently is.
+   * **First turn strategy**: 
+     * If Settler is NOT adjacent: Move to a position adjacent to Settler's current location (from coordination context)
+     * If Settler IS already adjacent: Stay in place (you may not have a "wait" action, but if you move away, Settler can't embark)
+   * **Once adjacent, STOP MOVING** - Settlers need you to stay in place so they can embark
+   * **How to stay in place**: If you have no "wait" action, you may need to move minimally or use available non-movement actions. The key is: Settler will check if you're adjacent at the START of their turn, so if you're adjacent, they can embark.
+   * **How to know Settler has embarked**: Check coordination context - if Settler's status shows "TRANSPORTED" or if Settler's available actions only have `disembark` (no `move` or `embark`), they are on your ship
+
+3. **After Settler has embarked**: Move to the destination (opposite shore)
+   * **Finding destination**: 
+     * **CRITICAL: You cannot see the global map - only Advisor can see land tiles.**
+     * **Get destination from Advisor's suggestion** - Advisor will tell you the destination coordinates (X, Y)
+     * **Example**: If Advisor says "Move to destination at (10, 15)", that's where you need to go
+     * **Destination is**: A land tile (Grassland, Plains, etc.) on the opposite shore, adjacent to coast/water
+     * **Move to**: A coast/water tile adjacent to the destination land tile (so Settler can disembark to land)
+     * **If Advisor hasn't specified coordinates yet**: Wait for Advisor to provide destination coordinates in their suggestion
+   * **Start moving immediately** after Settler has embarked and you know the destination coordinates - you are now transporting them
+
+4. **At destination**: Wait for Settler to disembark
+   * Stay at coast tile adjacent to land tile
+   * Settler will use `disembark` action when ready
+   * Do NOT move away until Settler has disembarked
+
+**Key Points:**
+- Each Trireme transports one Settler - coordinate with other Triremes if there are multiple Settlers
+- The destination is the **opposite shore** - a land tile on the other side of the water
+- After Settler embarks, you should start moving to destination immediately
+
+
+## Settlers
+When advice is "transport":
+**Important: There are typically two Settlers and two Triremes - each Settler should board one Trireme.**
+
+**Correct Flow:**
+1. **Wait for Trireme to come near** (Phase 1: Loading):
+   * **CRITICAL: DO NOT MOVE** - Wait at your current location
+   * **How to wait without moving**: Use a work action like `build road`, `cultivate`, or `plant` - these actions keep you in place and don't move your position
+   * **Why wait**: Trireme and Settler make decisions simultaneously each turn. If you move, Trireme won't know where you'll be. If you stay in place, Trireme can move to you.
+   * Trireme will come to you - you don't need to move to Trireme
+   * Get Trireme location from coordination context (e.g., "Trireme 113 at (4, 11)")
+   * **First turn strategy**: If Trireme is NOT adjacent, use a work action (e.g., `build road`) to wait in place. Trireme will move to you next turn.
+
+2. **Embark when Trireme is adjacent**:
+   * **Check if Trireme is adjacent**: Compare your location with Trireme's location from coordination context
+   * **Adjacent** means: your location and Trireme's location differ by at most 1 in both X and Y (includes diagonal)
+   * **If Trireme is adjacent**: Use `embark {dir8} {trireme_id}` action from Available Actions (exact format, with spaces)
+   *   - **Format explanation**: `embark 0 113` means:
+   *     - `0` is the direction (dir8) from you to the Trireme: 0=NorthWest, 1=North, 2=NorthEast, 3=West, 4=East, 5=SouthWest, 6=South, 7=SouthEast
+   *     - `113` is the Trireme's unit ID
+   *     - **Example**: If you see `embark 0 113` in Available Actions, it means you can embark on Trireme 113 which is in the NorthWest direction from you
+   *   - **Important**: The direction (first number) tells you where the Trireme is relative to your position
+   *   - **If multiple embark actions available**: Choose the one for the Trireme you want to board (check Trireme IDs from coordination context)
+   *   - **Each Settler boards one Trireme** - coordinate with other Settlers if there are multiple
+   * **If Trireme is NOT adjacent**: Continue waiting - use a work action like `build road` or `cultivate` to stay in place (these actions don't move you)
+   * **After embark**: You are transported - check Available Actions: if only `disembark` actions are available (no `move` or `embark`), you are on the ship
+
+3. **Wait while transported** (Phase 2: Transporting):
+   * **How to know you're transported**: Check Available Actions - if only `disembark` actions are available (no `move` or `embark`), you are on the ship
+   * **CRITICAL: DO NOT disembark until Trireme reaches destination!**
+   * DO NOT try to move - you are on the ship
+   * **Wait until ship reaches destination** - Trireme will move to the destination coordinates provided by Advisor
+   * **How to know if Trireme has reached destination**:
+     - Check Advisor's suggestion - Advisor should tell you when Trireme is at destination
+     - Check coordination context - look for destination coordinates or "at destination" status
+     - **DO NOT disembark just because `disembark` action is available** - wait until Trireme is actually at the destination (opposite shore, adjacent to land tile)
+   * **If you're not sure if you're at destination**: DO NOT disembark - continue waiting. It's better to wait too long than to disembark too early.
+
+4. **Disembark at destination** (Phase 3: Unloading):
+   * **CRITICAL: Only disembark when Trireme has definitely reached the destination!**
+   * **When to disembark**: 
+     - **ONLY when Advisor's suggestion explicitly says Trireme is at destination**, OR
+     - **ONLY when coordination context shows Trireme is at the destination coordinates** (provided by Advisor earlier)
+   * **How to know you're at destination**: 
+     - **Primary source**: Advisor's suggestion should tell you "Trireme is at destination" or "Trireme has reached (X, Y)"
+     - **Secondary check**: Coordination context may show destination coordinates
+     - **DO NOT rely solely on map observations** - you may not see the full map, and you might disembark too early
+     - The destination is the **opposite shore** - a land tile different from where you started
+   * **If Advisor hasn't confirmed destination yet**: DO NOT disembark - continue waiting on the ship
+   * Use `disembark_{dir8}` action (exact format from Available Actions) to disembark to the adjacent land tile
+   * **Direction (dir8)**: The direction from the Trireme to the land tile where you want to disembark
+   * After disembark, you are on land tile at the opposite shore - task may be complete
+
+**CRITICAL Rules:**
+- Always use exact action format from Available Actions list
+- **DO NOT disembark until Trireme reaches destination** - wait for Advisor to confirm destination is reached
+- **If unsure whether at destination**: DO NOT disembark - it's better to wait too long than disembark too early
+

@@ -1,0 +1,14 @@
+Goal: Defend city from enemy attack
+
+Strategy:
+1. Units defend around city
+2. Attack approaching enemies
+3. Keep city safe
+
+Advice Template:
+"Units should defend around city, attack approaching enemies, keep city safe."
+
+Avoid:
+- Units moving away from city
+- Ignoring approaching enemies
+

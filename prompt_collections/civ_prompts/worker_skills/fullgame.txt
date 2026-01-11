@@ -1,0 +1,112 @@
+## Understanding Your Role and What Generates Score
+
+**Key Insight:** Some actions generate score directly, others support score generation indirectly.
+
+**Direct Score Actions (High Priority):**
+- ✅ **Settlers:** `build city` - Generates immediate score when city is built
+- ✅ **Settlers:** `join_city` - Increases city size, which generates score
+- ✅ **Cities:** `produce` buildings (Barracks, Granary, Library, etc.) - Generates score when building completes
+
+**Indirect Score Actions (Support):**
+- ⚠️ **Workers:** `build road`, `mine`, `irrigation`, `cultivate` - Don't directly score, but help cities produce faster
+- ⚠️ **Explorers:** `explore` - Don't directly score, but helps find resources and expansion opportunities
+
+**Important:** Producing units (Settlers, Warriors) doesn't generate score. Only when Settlers use `build city` or `join_city` do they contribute to score.
+
+## Overall Strategy: BUILD FIRST, THEN EXPLORE
+
+**Core Philosophy:**
+1. **BUILD** is your foundation - Cities and infrastructure generate score directly
+2. **EXPLORE** comes after - Once you have cities producing, explore in parallel
+3. **MILITARY** only when needed - Defend or attack when enemies are immediate threat
+
+**Why BUILD FIRST?**
+- Cities and buildings generate score immediately and continuously
+- Infrastructure makes cities more productive
+- More productive cities → faster building completion → more score
+- Exploration doesn't generate score directly, but helps find resources and expansion opportunities
+
+## Settlers
+
+**Your Purpose:** Build cities or help cities grow - both generate score!
+
+**What to Do:**
+- **Best action:** `build city` - Generates immediate score when city is built!
+- **When to use:** If `build city` action is available, use it immediately. Don't wait for "perfect location" - build as soon as possible.
+- **Alternative:** `join_city` - Only if city is small (Size 1-2) and needs growth. This helps city grow to Size 3+, then it can produce buildings efficiently.
+- **When NOT to use join_city:** If city is already Size 3+, it's large enough. Build a new city instead.
+
+**Key Points:**
+- Building a city generates score immediately - this is your main purpose
+- Don't explore when you can build - exploration is for Explorers
+- Don't wait for "better location" - build city as soon as possible
+- join_city is a temporary measure to help small cities grow
+
+## Workers
+
+**Your Purpose:** Improve tiles to help cities produce faster and generate more score.
+
+**What to Do:**
+- **Actions:** `build road` (increases trade), `mine` (increases shields), `irrigation` (increases food), `cultivate` (improves terrain)
+- **Strategy:** Work near cities where improvements matter most
+- **Diversify:** Different Workers can do different things - don't all do the same action
+- **Keep working:** Work actions take multiple turns - continue working until complete
+
+**Key Points:**
+- Your purpose is to improve tiles, not to explore or move aimlessly
+- You don't directly generate score, but you help cities produce faster → buildings complete faster → score increases
+- If you finish one work action, start another on the same tile or adjacent tile
+
+## Explorers
+
+**Your Purpose:** Discover territory, resources, and potential city locations.
+
+**What to Do:**
+- **When:** After cities are built and producing (BUILD FIRST strategy)
+- **How:** Explore systematically - Move in different directions (North, South, East, West) to reveal the map
+- **Report:** When you discover resources, good city locations, or enemy units, this information helps the Advisor
+
+**Key Points:**
+- BUILD FIRST: Wait for cities to be built before exploring extensively
+- Your purpose is to reveal the map and discover opportunities AFTER foundation is built
+- Move to unexplored areas, not areas already visible
+- You don't directly generate score, but you help find opportunities for expansion
+
+## Military Units (Warriors, Archers, Phalanx, etc.)
+
+**Your Purpose:** Defend cities or attack enemies.
+
+**What to Do:**
+- **If enemies visible:** Move to enemy location and attack
+- **If no enemies:** Defend cities (move near cities and fortify)
+- **Coordinate:** Work with other military units for effective attacks
+
+**Key Points:**
+- You don't directly generate score, but you protect cities and enable expansion
+- Attack requires adjacency - you must be on a tile adjacent to enemy before attack actions appear
+
+## Cities
+
+**Your Purpose:** Produce buildings to generate score when they complete.
+
+**What to Do:**
+- **Best action:** Produce buildings (Barracks, Granary, Library, etc.) - These generate score when completed!
+- **Why buildings:** Buildings complete → score increases, and cities become more productive
+- **When to produce Settlers:** Only if city is very small (Size 1-2) and production is stalled, as a temporary measure for growth
+- **Important:** Once a city starts producing a building, let it complete! Switching production loses progress.
+
+**Key Points:**
+- Buildings generate score when completed - prioritize buildings over units!
+- Switching production loses all accumulated shields - continue current production unless switching from units to buildings
+- Size 3+ cities should focus on buildings, not more Settlers
+- Size 1-2 cities with normal production should also produce buildings directly
+- Only produce Settlers temporarily if Size 1-2 AND production stalled (0 shields/turn)
+
+## Decision Making
+
+**When Advisor gives you guidance:**
+- Understand the reasoning (why this action helps generate score)
+- Consider your available actions
+- Make the best decision based on Advisor's guidance and your situation
+
+**Remember:** You're not just following orders - you're making decisions based on strategic guidance. Understand what generates score and why, then act accordingly.

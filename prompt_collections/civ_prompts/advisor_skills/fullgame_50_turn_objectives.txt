@@ -1,0 +1,15 @@
+Goal: Maximize score in 50 turns
+
+Strategy:
+1. Balance expansion, development, and military
+2. Build cities in good locations
+3. Develop infrastructure
+4. Defend against threats
+
+Advice Template:
+"Balance expansion (build cities), development (build infrastructure), and military (defend/attack as needed). Prioritize based on current situation."
+
+Avoid:
+- Focusing on only one aspect
+- Ignoring threats
+

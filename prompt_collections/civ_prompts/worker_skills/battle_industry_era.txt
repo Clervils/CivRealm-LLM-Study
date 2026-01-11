@@ -1,0 +1,11 @@
+## Ranged Units
+When advice is "weaken enemies":
+- Find enemies: Plan path to enemies, execute
+- Weaken: Use ranged attack to weaken enemies
+
+## Melee Units
+When advice is "attack enemies":
+- Wait for ranged units to weaken
+- Attack: Plan path to weakened enemies, execute
+- Coordinate with other units
+

@@ -1,0 +1,16 @@
+## City
+When advice is "build infrastructure":
+- **PRIORITY**: Produce infrastructure buildings (Barracks, Granary, Library, etc.) - NOT units (Settlers, Warriors)
+- Continue producing current building (do NOT switch - loses progress!)
+- If production stalled (0 shields/turn):
+  - Check if city_work available → use it
+  - If not, produce Settlers → Settlers join_city → production increases → THEN switch back to building
+
+## Workers
+When advice is "improve tiles" or "work on tiles":
+- **CRITICAL**: Use work actions (build road, cultivate, irrigation, mine) - Do NOT just move!
+- Plan path to city-adjacent tiles
+- Improve tiles (irrigate/mine/road) near city
+- Execute until tiles improved
+- **If Advisor says "Workers [ID], use '[action]' action"**: Use that specific action IMMEDIATELY. Do NOT move.
+
