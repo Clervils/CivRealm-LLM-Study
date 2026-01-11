@@ -1,5 +1,4 @@
-# On Grounding, Planning, Coordination, and Evolution
-in LLM Agents: A Study in CivRealm
+# On Grounding, Planning, Coordination, and Evolution in LLM Agents: A Study in CivRealm
 
 This repository is a course project for Peking University CoRE, Fall 2025. It implements an enhanced LLM-based agent framework for [CivRealm](https://www.github.com/bigai-ai/civrealm), a turn-based strategy game environment. Our framework addresses four fundamental challenges in deploying LLM agents: **grounding**, **planning depth**, **coordination**, and **continual evolution**.
 
