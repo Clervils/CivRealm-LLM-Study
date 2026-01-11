@@ -10,7 +10,7 @@ We present a comprehensive framework addressing the four fundamental challenges 
 
 - **Grounding Enhancement**: Action Index Verification requires LLMs to output both action indices and names for automatic check. Grounding Guardrails flag inconsistencies between reasoning and valid actions, prompting re-evaluation. The Game Rules Knowledge Base supplies essential context. Behavior Scoring ensures workers follow advisor instructions.
 
-- **Planning Enhancement**: Deliberative Planning uses a four-step reasoning process (goal extraction, situation assessment, option analysis, action selection). Subtask-Level Planning breaks objectives into smaller subgoals and full path plans, improving coherence and reducing LLM call frequency.
+- **Planning Enhancement**: We encourage the agent to decompose complex sequential tasks into hierarchical \textit{sub-tasks}, and to employ \textit{causal reasoning chains} to identify task prerequisites. Furthermore, we adopt \textit{Deliberative Planning} with a four-step structure: goal extraction, situation assessment, option analysis, and action selection.
 
 - **Coordination Enhancement**: SharedBlackboard enables centralized state sharing. Coordination Requests let entities delegate tasks to suitable agents (e.g., city requesting a settler), with automated request tracking.
 
