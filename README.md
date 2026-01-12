@@ -110,7 +110,7 @@ civrealm-llm-baseline-dev/
 If you use this code in your research, please cite:
 
 ```bibtex
-@article{chen2024grounding,
+@article{chen2026grounding,
   title={On Grounding, Planning, Coordination, and Evolution in LLM Agents: A Study in Civrealm},
   author={Wenhao Chen, Runming Li, Zi'ang Wang, Zhicheng Pan, Jinrun Yin},
   journal={preprint},
@@ -118,9 +118,6 @@ If you use this code in your research, please cite:
 }
 ```
 
-## License
-
-This project is licensed under the GNU General Public License v3.0. See the LICENSE file for details.
 
 ## Acknowledgments
 
